@@ -43,24 +43,26 @@ class AddressViewModel(
     }
 
     fun getAddress() {
-        viewModelScope.launch {
-            val cep = searchState.text.toString()
-            if (isValidCep(cep)) {
-                repository.getAddress(cep)
-                    .onStart { _uiState.value = UiState.Loading }
-                    .map { it.toUiModel() }
-                    .catch {
-                        _uiState.value = UiState.Error(
-                            getErrorUiEntity(it)
-                        )
-                    }
-                    .collectLatest {
-                        _uiState.value = UiState.Success(it)
-                    }
-            } else {
-                _uiState.value = UiState.Error(
-                    ErrorUiModel(R.string.address_error_cep_invalid)
-                )
+        if (_uiState.value !is UiState.Loading) {
+            viewModelScope.launch {
+                val cep = searchState.text.toString()
+                if (isValidCep(cep)) {
+                    repository.getAddress(cep)
+                        .onStart { _uiState.value = UiState.Loading }
+                        .map { it.toUiModel() }
+                        .catch {
+                            _uiState.value = UiState.Error(
+                                getErrorUiEntity(it)
+                            )
+                        }
+                        .collectLatest {
+                            _uiState.value = UiState.Success(it)
+                        }
+                } else {
+                    _uiState.value = UiState.Error(
+                        ErrorUiModel(R.string.address_error_cep_invalid)
+                    )
+                }
             }
         }
     }
