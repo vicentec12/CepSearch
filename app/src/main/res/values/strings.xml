@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">CepSearch</string>
+    <string name="search_cep">Insira um CEP</string>
+    <string name="search_clear_text">Limpar texto</string>
+    <string name="address_label_cep">CEP</string>
+    <string name="address_label_publicPlace">Logradouro</string>
+    <string name="address_label_complement">Complemento</string>
+    <string name="address_label_district">Bairro</string>
+    <string name="address_label_city">Cidade</string>
+    <string name="address_label_state">Estado</string>
+    <string name="address_error_icon_description">Ícone de erro</string>
+    <string name="address_error_cep_invalid">O formato do CEP é inválido</string>
+    <string name="address_error_request">Erro ao buscar endereço</string>
+    <string name="address_error_no_conection">Você está sem conexão com Internet</string>
+</resources>
